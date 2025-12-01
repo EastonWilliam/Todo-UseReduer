@@ -1,16 +1,16 @@
-import React, { useState, useReducer } from "react"
+import React, { useState, useReducer, FC } from "react"
 import { initialState, reducer } from './reducer'
 
-const InputText = () => {
+const InputText: FC = () => {
     const [text, setText] = useState("");
     const [state, dispatch] = useReducer(reducer, initialState);
 
-    const handleDelete = id => {
+    const handleDelete = (id: number) => {
         dispatch({ type: 'Delete', payload: id });
     }
 
-    const handleAdd = e => {
-        if (e.KeyCode === 13  {
+    const handleAdd = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === "Enter")  {
             if (text === "") return
             dispatch({
                 type: "Add Todo",
@@ -25,10 +25,19 @@ const InputText = () => {
 
     return (
         <>
-        <input type= "text"
-    value = { text }
-    onchange = { e => setText(e.target.value)}
-pla
-    </>
+            <input type= "text"
+                value = { text }
+                onChange = { e => setText(e.target.value)}
+                onKeyDown = { handleAdd }
+            />
+            <ul>
+                { state.todos.map(todo => (
+                    <li key={ todo.id }>
+                        { todo.text }
+                        <button onClick={ () => handleDelete(todo.id) }>Delete</button>
+                    </li>
+                )) }
+            </ul>
+        </>
     )
 }
