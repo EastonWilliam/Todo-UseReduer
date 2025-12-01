@@ -6,13 +6,16 @@ function TodoApp() {
 
   const handleAdd = (e) => {
     if (e.key === "Enter" && text.trim() !== "") {
-      setTodos([...todos, { id: Date.now(), text }]);
+      setTodos((prevTodos) => [
+        ...prevTodos,
+        { id: crypto.randomUUID(), text: text.trim() }
+      ]);
       setText("");
     }
   };
 
   const handleDelete = (id) => {
-    setTodos(todos.filter((todo) => todo.id !== id));
+    setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
   };
 
   return (
@@ -20,6 +23,8 @@ function TodoApp() {
       <input
         type="text"
         value={text}
+        placeholder="Add a new task..."
+        autoFocus
         onChange={(e) => setText(e.target.value)}
         onKeyDown={handleAdd}
       />
